@@ -1,0 +1,96 @@
+<div class="d-flex flex-column min-vh-100">
+  <!-- Header -->
+   
+  <div class="d-flex justify-content-between align-items-center p-3 border-bottom bg-light">
+    <h2 class="page-title mb-0">Excel Data Viewer</h2>
+
+    <div class="d-flex align-items-center gap-3">
+      @if (username() && email()) {
+      <div class="d-flex align-items-center gap-3 border-start ps-3">
+        <!-- Profile Picture -->
+        @if (userImage()) {
+        <img
+          [src]="userImage()"
+          alt="Profile"
+          class="rounded-circle"
+          style="width: 50px; height: 48px; object-fit: cover; border: 2px solid #000000"
+        />
+        } @else {
+        <!-- Default Avatar if no image -->
+        <div
+          class="rounded-circle d-flex align-items-center justify-content-center bg-secondary text-white fw-bold"
+          style="width: 48px; height: 48px; font-size: 20px"
+        >
+          {{ username().charAt(0).toUpperCase() }}
+        </div>
+        }
+
+        <!-- User Info -->
+        <div class="text-end">
+          <div>
+            <strong>{{ username().toUpperCase() }}</strong>
+          </div>
+          <div class="text-muted small">{{ email() }}</div>
+        </div>
+      </div>
+      }
+      <button class="btn btn-outline-danger btn-sm" (click)="logout()">Logout</button>
+    </div>
+  </div>
+
+  
+  <!-- Main Content -->
+  <div class="p-0">
+    <!-- Controls -->
+    <div class="p-4">
+      <div class="d-flex align-items-center gap-3">
+        <!-- Remove button -->
+        @if (fileName()) {
+        <div class="flex-shrink-0" style="width: 32px">
+          <button
+            type="button"
+            class="btn btn-sm rounded-circle p-0 d-flex align-items-center justify-content-center close-btn"
+            style="width: 32px; height: 32px; background: #eee; border: none"
+            (click)="removeFile()"
+          >
+            <i class="bi bi-x fs-5"></i>
+          </button>
+        </div>
+
+        <!-- File input -->
+        <label class="btn btn-success mb-0">
+          <i class="bi bi-folder-check me-2"></i>Browse File
+          <input
+            type="file"
+            accept=".xlsx,.xls"
+            (change)="onFileUpload($event)"
+            [disabled]="loading()"
+            hidden
+          />
+        </label>
+        }
+        <div class="flex-grow-1 text-center">
+          @if (fileName()) {
+          <h3 class="mb-0 fw-semibold">
+            {{ fileName()?.split('.')?.slice(0, -1)?.join('.') }}
+          </h3>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Area -->
+    <div class="h-200">
+      @if (loading()) {
+      <div class="d-flex justify-content-center align-items-center h-100">
+        <app-load-spinner />
+      </div>
+      } @else if (fileData().length > 0) {
+      <div class="h-200">
+        <app-table-component [tableData]="fileData()" class="h-100"> </app-table-component>
+      </div>
+      } @else if(fileData().length === 0 && !loading()){
+      <app-dragdrop (fileDropped)="handleFileDrop($event)" />}
+    </div>
+  </div>
+</div>

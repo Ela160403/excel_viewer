@@ -1,0 +1,117 @@
+<div class="container-fluid p-1">
+  <!-- ========== TOOLBAR SECTION ========== -->
+  <div
+    class="toolbar d-flex flex-wrap align-items-center gap-3 p-3 bg-light border rounded shadow-sm mb-3"
+  >
+    <!-- ---------- SEARCH COMPONENT ---------- -->
+    <div class="flex-grow-1">
+      <app-search (searchRequested)="onSearch($event)"></app-search>
+   
+    </div>
+    <!-- ---------- WIDGET BUTTON ---------- -->
+
+  <div>
+      <app-summary-widget [tableData]="rowData"></app-summary-widget>
+    </div>
+
+
+    <!-- ---------- UNDO/REDO COMPONENT ---------- -->
+    <div class="flex-grow-2">
+      <app-undo-redo></app-undo-redo>
+    </div>
+
+    <!-- ---------- TOAST NOTIFICATION COMPONENT ---------- -->
+    <app-toast></app-toast>
+
+    <!-- ---------- SEARCH INFO & EXPORT SECTION ---------- -->
+    <div class="d-flex align-items-center gap-3">
+      <!-- Search Results Info -->
+      <div class="search-info">
+        <small class="text-muted">
+          @if (searchText) {
+          <!-- Show filtered count when search is active -->
+          <span>{{ getVisibleRowCount() }} of {{ getTotalRowCount() }}</span>
+          } @else {
+          <!-- Show total count when no search -->
+          <span>{{ getTotalRowCount() }} rows</span>
+          }
+        </small>
+      </div>
+
+      <!-- Export Dropdown -->
+      <div class="dropdown">
+        <button
+          class="btn btn-outline-secondary btn-sm dropdown-toggle"
+          type="button"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+        >
+          <i class="bi bi-download"></i> Export
+        </button>
+
+        <!-- Export Format Options -->
+        <ul class="dropdown-menu dropdown-menu-end shadow">
+          <li>
+            <button class="dropdown-item" (click)="export('csv')">
+              <i class="bi bi-file-earmark-text"></i> CSV
+            </button>
+          </li>
+          <li>
+            <button class="dropdown-item" (click)="export('excel')">
+              <i class="bi bi-file-earmark-spreadsheet"></i> Excel
+            </button>
+          </li>
+          <li>
+            <button class="dropdown-item" (click)="export('pdf')">
+              <i class="bi bi-file-earmark-pdf"></i> PDF
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== POPUP MODAL COMPONENT ========== -->
+  <app-popup
+    [isVisible]="showPopup()"
+    [title]="popupConfig.title"
+    [label]="popupConfig.label"
+    [placeholder]="popupConfig.placeholder"
+    [submitText]="popupConfig.submitText"
+    (submitEvent)="onPopupSubmit($event)"
+    (closeEvent)="onPopupClose()"
+  >
+  </app-popup>
+
+  <!-- ========== AG-GRID TABLE SECTION ========== -->
+  <div class="border rounded shadow-sm">
+    <!-- AG Grid Angular Component -->
+    <ag-grid-angular
+      style="width: 100%; height: 940px"
+      class="ag-theme-quartz"
+      [rowData]="rowData"
+      [columnDefs]="colDefs"
+      [gridOptions]="gridOptions"
+    >
+    </ag-grid-angular>
+  </div>
+
+  <!-- ========== CONTEXT MENU ========== -->
+  @if (showContextMenu()) {
+    <app-context-menu
+      [x]="menuX"
+      [y]="menuY"
+      [selectedColumn]="selectedColumnId"
+       [rowSelected]="!!selectedRowData"
+      (action)="onContextAction($event)"
+    >
+    </app-context-menu>
+  }
+</div>
+@if (showRowPreview() && selectedRowData()) {
+  <app-row-preview
+    [rowData]="selectedRowData()"
+    [rowIndex]="0"
+    (closed)="showRowPreview.set(false)">
+  </app-row-preview>
+}

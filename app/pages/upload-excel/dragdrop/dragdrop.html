@@ -1,0 +1,25 @@
+<div
+  class="no-data-wrapper"
+  [class.dragging]="isDragging"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave($event)"
+  (drop)="onDrop($event)"
+>
+  <div class="no-data-content">
+    <img src="assets/nodata.jpg" alt="No data found" class="no-data-image"  height="550"/>
+    <p class="no-data-text">Drag and Drop an Excel File</p>
+    <p class="no-data-subtext">or</p>
+
+    <!-- Hidden file input -->
+    <input
+      #fileInput
+      type="file"
+      accept=".xlsx,.xls"
+      (change)="onFileSelected($event)"
+      style="display:none"
+    />
+    <app-toast></app-toast>
+    <!-- Visible button that triggers the file input -->
+    <button type="button" class="browse-button btn btn-success" (click)="triggerFileInput()">Browse Files</button>
+  </div>
+</div>

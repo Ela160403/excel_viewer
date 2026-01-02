@@ -1,0 +1,26 @@
+* {
+  box-sizing: border-box;
+}
+.close-btn {
+  transition: all 0.2s ease-in-out;
+}
+.close-btn:hover {
+  background-color: #b3524f !important;
+  color: white !important;
+  transform: scale(1.1);
+}
+/* ---------------------------- */
+
+label.btn {
+  cursor: pointer;
+}
+label.btn input[type='file'] {
+  display: none;
+}
+/* ================================= */
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #e8716d;
+  letter-spacing: 0.5px;
+}

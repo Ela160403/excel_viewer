@@ -1,0 +1,215 @@
+/* =====================================================
+   Context Menu – Base Container
+===================================================== */
+.context-menu {
+  position: fixed;
+  z-index: 1050;
+  width: 300px;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  font-size: 15px;
+  user-select: none;
+  animation: menuFadeIn 160ms ease-out;
+  transform-origin: top left;
+}
+
+/* =====================================================
+   Animations
+===================================================== */
+@keyframes menuFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes sectionSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes submenuSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes infoFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* =====================================================
+   Sections & Dividers
+===================================================== */
+.menu-section {
+  padding: 8px 10px;
+  animation: sectionSlideIn 200ms ease-out;
+}
+
+.menu-divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 6px 0;
+}
+
+/* =====================================================
+   Section Header (Toolbar Style)
+===================================================== */
+.menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 12px;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.menu-header .btn,
+.menu-header .menu-item {
+  padding: 4px 6px;
+  line-height: 1;
+  border-radius: 6px;
+}
+
+/* =====================================================
+   Menu Items
+===================================================== */
+.menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 13px;
+  color: #111827;
+  transition:
+    background-color 120ms ease,
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.menu-item i {
+  font-size: 14px;
+  transition: transform 120ms ease, color 120ms ease;
+}
+
+.menu-item:hover {
+  background: #f3f4f6;
+  transform: translateX(2px);
+  box-shadow: inset 3px 0 0 #d1d5db;
+}
+
+.menu-item:hover i {
+  transform: scale(1.1);
+}
+
+/* =====================================================
+   Disabled State
+===================================================== */
+.menu-item.disabled,
+.menu-item:disabled {
+  opacity: 0.45;
+  filter: grayscale(0.3);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* =====================================================
+   Danger Actions
+===================================================== */
+.menu-item.danger,
+.btn.danger {
+  color: #dc2626;
+}
+
+.menu-item.danger:hover,
+.btn.danger:hover {
+  background: #fee2e2;
+  box-shadow: inset 3px 0 0 #dc2626;
+}
+
+/* =====================================================
+   Submenu
+===================================================== */
+.menu-item-wrapper {
+  position: relative;
+}
+
+.submenu {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  min-width: 200px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  padding: 6px;
+  animation: submenuSlide 150ms ease-out;
+  z-index: 1100;
+}
+
+/* =====================================================
+   Column Info
+===================================================== */
+.context-menu-info {
+  font-size: 11px;
+  color: #6b7280;
+  padding: 4px 8px;
+  animation: infoFade 200ms ease;
+}
+
+/* =====================================================
+   Button Groups
+===================================================== */
+.btn-group-sm .btn {
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+/* Neutral buttons inside menu */
+.btn {
+  border-radius: 6px;
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+/* =====================================================
+   Accessibility Focus
+===================================================== */
+.menu-item:focus-visible,
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #2563eb33;
+}

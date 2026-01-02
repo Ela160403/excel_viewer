@@ -1,0 +1,67 @@
+<button
+  class="btn btn-outline-primary btn-sm"
+  (click)="togglePanel()"
+  title="Toggle Widgets Panel"
+>
+  <i class="bi bi-bar-chart-line"></i> Widgets
+</button>
+
+<!-- Slide Panel -->
+<div class="widget-panel" [class.open]="isOpen()">
+  <div class="panel-header">
+    <h5 class="mb-0">
+      <i class="bi bi-bar-chart-line"></i>  Widgets
+    </h5>
+    <button class="btn btn-sm btn-light" (click)="togglePanel()">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+
+  <div class="panel-content">
+    <!-- Widget Palette -->
+    <div class="widget-palette mb-3">
+      <h6 class="text-muted mb-2">Available Widgets</h6>
+      <div
+        class="draggable-widget"
+        draggable="true"
+        (dragstart)="startDrag()"
+      >
+        <i class="bi bi-grip-vertical"></i>
+        <span>Discrete / Continuous</span>
+      </div>
+    </div>
+
+
+    
+
+    <!-- Drop Zone -->
+    <div
+      class="drop-zone"
+      (drop)="onDrop($event)"
+      (dragover)="onDragOver($event)"
+    >
+      @if (droppedWidgets().length === 0) {
+        <div class="drop-placeholder">
+          <i class="bi bi-arrow-down-circle"></i>
+          <p>Drag and drop widgets here</p>
+        </div>
+      } @else {
+        <div class="widgets-grid">
+          @for (widget of droppedWidgets(); track widget.id) {
+            <app-analysiswidget
+              [widgetId]="widget.id"
+              [widgetType]="widget.type"
+              [selectedColumns]="widget.selectedColumns"
+              [selectedColumn]="widget.selectedColumn"
+              [tableData]="tableData()"
+              (typeToggled)="onTypeToggled($event)"
+              (columnToggled)="onColumnToggled($event)"
+              (columnSelected)="onColumnSelected($event)"
+              (removed)="onWidgetRemoved($event)"
+            />
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<div class="input-group input-group-sm">
+  <input
+    type="text"
+    class="form-control"
+    placeholder="Search all columns..."
+    [value]="query()"
+    (input)="onInput($event)"
+    #searchInput
+  />
+
+  @if (query()) {
+  <button class="btn" type="button" (click)="clear()" title="Clear search">
+    ✕
+  </button>
+  } @else {
+  <button class="btn" type="button" ><i class="bi bi-search"></i></button>
+  }
+</div>

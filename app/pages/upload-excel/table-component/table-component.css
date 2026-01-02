@@ -1,0 +1,13 @@
+.row-preview {
+  max-width: 100%;
+}
+
+.row-preview th {
+  font-weight: 600;
+  background: #f9fafb;
+}
+
+.row-preview td {
+  word-break: break-word;
+}
+

@@ -1,0 +1,95 @@
+/* Overlay */
+.cd-popup {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(94, 110, 141, 0.9);
+  display: flex;
+  align-items: center; 
+  justify-content: center; 
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s 0.3s;
+  z-index: 1055;
+}
+
+.cd-popup.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease;
+}
+
+/* Container */
+.cd-popup-container {
+  position: relative;
+  width: 90%;
+  max-width: 400px;
+  background: #fff;
+  border-radius: 0.25em;
+
+  /* Neon orange shadow */
+  box-shadow: 0 0 20px rgba(232, 113, 109, 0.8),
+    /* outer glow - bright */ 0 0 40px rgba(200, 90, 86, 0.6),
+    /* mid glow - darker */ 0 0 60px rgba(168, 67, 63, 0.4); /* inner glow - darkest */
+  /* animation */
+  transform: translateY(-40px);
+  transition: transform 0.3s ease;
+}
+
+/* Slide-in animation */
+.cd-popup.is-visible .cd-popup-container {
+  transform: translateY(0);
+}
+
+/* Header */
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+/* Body */
+.popup-body {
+  padding: 1.5rem;
+}
+
+/* Footer buttons */
+.cd-buttons {
+  display: flex;
+}
+
+.cd-buttons button {
+  height: 60px;
+  border-radius: 0;
+}
+
+/* Close icon */
+.cd-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.cd-popup-close::before,
+.cd-popup-close::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  width: 16px;
+  height: 3px;
+  background-color: #8f9cb5;
+}
+
+.cd-popup-close::before {
+  transform: rotate(45deg);
+}
+
+.cd-popup-close::after {
+  transform: rotate(-45deg);
+}

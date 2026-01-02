@@ -1,0 +1,158 @@
+<div class="widget-card">
+  <!-- Widget Header -->
+  <div class="widget-header">
+    <h6 class="mb-0">{{ widgetType() === 'continuous' ? 'Continuous' : 'Discrete' }} Analysis</h6>
+    <button class="btn btn-sm btn-link text-danger p-0" (click)="onRemove()">
+      <i class="bi bi-x-circle"></i>
+    </button>
+  </div>
+
+  <!-- Toggle Button -->
+  <button class="btn btn-outline-secondary btn-sm w-100 mb-3" (click)="onToggleType()">
+    Switch to {{ widgetType() === 'continuous' ? 'Discrete' : 'Continuous' }}
+  </button>
+
+  <!-- Continuous Widget Content -->
+  @if (widgetType() === 'continuous') {
+  <div class="widget-content">
+    <legend class="form-label small text-muted">Select Columns (Multiple):</legend>
+    <div class="column-buttons">
+      @for (col of columnNames(); track col) {
+      <button
+        class="btn btn-sm"
+        [class.btn-primary]="isColumnSelected(col)"
+        [class.btn-outline-secondary]="!isColumnSelected(col)"
+        (click)="onToggleColumn(col)"
+      >
+        {{ col }}
+      </button>
+      }
+    </div>
+
+    @if (selectedColumns().length > 0) {
+    <!-- Combined Statistics -->
+    @if (selectedColumns().length > 1) {
+    <div class="combined-stats mt-3 mb-3">
+      <div class="combined-header">
+        <i class="bi bi-calculator"></i>
+        <strong>Combined Statistics</strong>
+        <span class="badge bg-info ms-2">{{ selectedColumns().length }} columns</span>
+      </div>
+      @if (calculateCombinedStats(selectedColumns()); as combinedStats) {
+      <div class="stats-grid mt-2">
+        <div class="stat-item highlight">
+          <span class="stat-label">Mean:</span>
+          <span class="stat-value">{{ combinedStats.mean }}</span>
+        </div>
+        <div class="stat-item highlight">
+          <span class="stat-label">Median:</span>
+          <span class="stat-value">{{ combinedStats.median }}</span>
+        </div>
+        <div class="stat-item highlight">
+          <span class="stat-label">Mode:</span>
+          <span class="stat-value">{{ combinedStats.mode }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Min:</span>
+          <span class="stat-value">{{ combinedStats.min }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Max:</span>
+          <span class="stat-value">{{ combinedStats.max }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Count:</span>
+          <span class="stat-value">{{ combinedStats.count }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Null Count:</span>
+          <span class="stat-value">{{ combinedStats.countOfNull }}</span>
+        </div>
+      </div>
+      }
+    </div>
+    }
+
+    <!-- Individual Column Statistics -->
+    <div class="selected-columns-stats">
+      <div class="individual-header mb-2">
+        <small class="text-muted">
+          <i class="bi bi-list-ul"></i> Individual Column Statistics
+        </small>
+      </div>
+      @for (selectedCol of selectedColumns(); track selectedCol) {
+      <div class="stats-result mb-3">
+        <div class="stats-header">
+          <strong>{{ selectedCol }}</strong>
+        </div>
+        @if (isColumnContinuous(selectedCol)) { @if (calculateStats(selectedCol); as stats) {
+        <div class="stats-grid mt-2">
+          <div class="stat-item">
+            <span class="stat-label">Mean:</span>
+            <span class="stat-value">{{ stats.mean }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Median:</span>
+            <span class="stat-value">{{ stats.median }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Mode:</span>
+            <span class="stat-value">{{ stats.mode }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Count:</span>
+            <span class="stat-value">{{ stats.count }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Null Count:</span>
+            <span class="stat-value">{{ stats.countOfNull }}</span>
+          </div>
+        </div>
+        } } @else {
+        <div class="alert alert-warning small mb-0 mt-2">
+          <i class="bi bi-exclamation-triangle"></i>
+          Not a continuous column
+        </div>
+        }
+      </div>
+      }
+    </div>
+    } @else {
+    <div class="text-muted small mt-3 text-center">
+      Select one or more columns to view statistics
+    </div>
+    }
+  </div>
+  }
+
+  <!-- Discrete Widget Content -->
+  @if (widgetType() === 'discrete') {
+  <div class="widget-content">
+    <legend class="form-label small text-muted">Select Column:</legend>
+    <select
+      class="form-select form-select-sm"
+      [value]="selectedColumn() || ''"
+      (change)="onSelectColumn($any($event.target).value)"
+    >
+      <option value="">Choose a column...</option>
+      @for (col of columnNames(); track col) {
+      <option [value]="col">{{ col }}</option>
+      }
+    </select>
+
+    @if (selectedColumn()) {
+    <div class="discrete-values mt-3">
+      <h6 class="small text-muted mb-2">Discrete Values for {{ selectedColumn() }}:</h6>
+      <div class="values-list">
+        @for (entry of getDiscreteEntries(selectedColumn()!); track entry[0]) {
+        <div class="value-item">
+          <span class="value-name">{{ entry[0] }}</span>
+          <span class="badge bg-primary">{{ entry[1] }}</span>
+        </div>
+        }
+      </div>
+    </div>
+    }
+  </div>
+  }
+</div>

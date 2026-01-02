@@ -1,0 +1,104 @@
+/* ================= ROW PREVIEW ================= */
+
+.row-preview {
+  animation: slideInRight 0.3s ease-out;
+  z-index: 1050;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ================= TABLE STYLES ================= */
+
+.table-elegant {
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.table-elegant th {
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  background-color: rgba(248, 249, 250, 0.3);
+}
+
+.table-elegant tr:hover {
+  background-color: rgba(13, 110, 253, 0.02) !important;
+  transform: translateX(2px);
+}
+
+/* ================= VALUE DISPLAY ================= */
+
+.value-container {
+  min-height: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.badge {
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  font-size: 0.75rem;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1200px) {
+  .row-preview {
+    width: 55vw;
+    max-width: 450px;
+  }
+}
+
+@media (max-width: 768px) {
+  .row-preview {
+    width: 90vw;
+    max-width: 400px;
+    right: 10px;
+    left: auto;
+  }
+}
+
+@media (max-width: 576px) {
+  .row-preview {
+    width: 95vw;
+    right: 2.5vw;
+    left: auto;
+  }
+
+  .card-body {
+    padding: 1rem !important;
+  }
+}
+
+/* ================= SCROLLBAR ================= */
+
+.card-body::-webkit-scrollbar {
+  width:8px;
+}
+
+.card-body::-webkit-scrollbar-track {
+  background: #ffffff;
+  border-radius: 3px;
+}
+
+.card-body::-webkit-scrollbar-thumb {
+  background: #464545;
+  border-radius: 3px;
+}
+
+.card-body::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+

@@ -1,0 +1,104 @@
+<div class="row-preview card shadow-lg border-0 rounded-3" 
+     style="width: 50vw; max-width: 500px; position: fixed; right: 20px; top: 20px; bottom: 20px;">
+  <!-- Header -->
+  <div
+    class="card-header bg-gradient bg-light d-flex justify-content-between align-items-center py-2 px-3 border-bottom"
+    style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);"
+  >
+    <div class="d-flex align-items-center gap-2">
+     
+
+      <div>
+        <h6 class="mb-0 fw-semibold text-dark">
+          Row Details
+          <span class="badge  bg-opacity-10 text-primary  border-opacity-25 ms-2 px-2 py-1">
+            #{{ rowIndex() + 1 }}
+          </span>
+        </h6>
+        <small class="text-muted d-flex align-items-center gap-1">
+          <i class="bi bi-info-circle" style="font-size: 0.75rem;"></i>
+          Selected row information
+        </small>
+      </div>
+    </div>
+
+    <button
+      class="btn btn-sm btn-light rounded-circle shadow-sm border"
+      title="Close preview"
+      (click)="closed.emit()"
+      style="width: 32px; height: 32px;"
+    >
+      <i class="bi bi-x-lg text-secondary"></i>
+    </button>
+  </div>
+
+  <!-- Menu (initially hidden) -->
+
+
+  <!-- Body -->
+  <div class="card-body p-3" style="max-height: calc(100vh - 150px); overflow-y: auto;">
+    <div class="table-elegant rounded overflow-hidden border">
+      <table class="table table-sm align-middle mb-0">
+        <tbody>
+          @for (item of rowEntries(); track item.key; let i = $index) {
+            <tr 
+              [class.bg-light]="i % 2 === 0"
+              class="transition-all"
+              style="transition: all 0.2s ease;"
+            >
+              <th
+                class="text-muted fw-semibold ps-3 py-2"
+                style="width: 35%; border-right: 1px solid rgba(0,0,0,0.05); min-width: 100px; font-size: 0.875rem;"
+              >
+                <div class="d-flex align-items-center gap-1">
+                  <div class="icon-small text-primary opacity-75" style="font-size: 0.8rem;">
+                    <i class="bi bi-dash-circle"></i>
+                  </div>
+                  <span class="text-truncate" [title]="item.key">{{ item.key }}</span>
+                </div>
+              </th>
+
+              <td class="pe-3 py-2" style="font-size: 0.875rem;">
+                @if (item.value) {
+                  <div class="value-container">
+                    <span class="text-white fw-normal d-inline-block px-2 py-1 rounded bg-secondary bg-opacity-5 border border-primary border-opacity-10" 
+                          style="max-width: 100%; word-break: break-word; font-size: 0.85rem;">
+                      {{ item.value }}
+                    </span>
+                  </div>
+                } @else {
+                  <span class="text-muted fst-italic d-inline-flex align-items-center gap-1" style="font-size: 0.85rem;">
+                    <i class="bi bi-dash-circle text-secondary" style="font-size: 0.8rem;"></i>
+                    —
+                  </span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    
+    <!-- Footer with summary -->
+    <div class="row-summary mt-3 pt-3 border-top text-center">
+      <div class="d-flex justify-content-center gap-3" style="font-size: 0.875rem;">
+        <div class="text-muted">
+          <i class="bi bi-list-check me-1"></i>
+          <span class="fw-medium">{{ rowEntries().length }}</span> properties
+        </div>
+        <div class="text-muted">
+          <i class="bi bi-hash me-1"></i>
+          Row <span class="fw-medium">{{ rowIndex() + 1 }}</span>
+        </div>
+      </div>
+  
+   <p class="mt-2 mb-0 text-muted small fst-italic d-flex align-items-center justify-content-center gap-1">
+  <i class="bi bi-info-circle"></i>
+  Right-click on other rows to see their row details
+</p>
+
+    </div>
+   
+  </div>
+  
+</div>

@@ -1,0 +1,148 @@
+<section class="user">
+  <div class="user_options-container">
+    <!-- TEXT PANEL -->
+    <div class="user_options-text">
+      <div class="user_options-unregistered">
+        <div class="text-slide-container" [class.slide-right]="isSignup">
+          <h2 class="user_unregistered-title">
+            {{ isSignup ? 'Have an account?' : "Don't have an account ?" }}
+          </h2>
+
+          <p class="user_unregistered-text"> {{ isSignup ? 'Login to continue .' : "Sign up to Continue" }}</p>
+
+          <button class="user_unregistered-signup" (click)="isSignup ? showLogin() : showSignup()">
+            {{ isSignup ? 'Login' : 'Sign Up' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="user_options-forms" [class.bounceLeft]="isSignup" [class.bounceRight]="!isSignup">
+      <!-- LOGIN -->
+      @if(!isSignup){
+      <div class="user_forms-login">
+        <h2 class="forms_title">Login</h2>
+        <form [formGroup]="loginForm" (ngSubmit)="login()"> 
+          <div class="forms_field">
+            <input
+              class="forms_field-input"
+              type="email"
+              placeholder="Email"
+              formControlName="email"
+            />
+          </div>
+          <div class="forms_field">
+            <input
+              class="forms_field-input"
+              type="password"
+              placeholder="Password"
+              formControlName="password"
+            />
+          </div>
+          <button class="forms_buttons-action" type="submit" [disabled]="isLoading">
+            {{ isLoading ? 'Logging in...' : 'Log In' }}</button
+          >@if(errorMessage){
+
+          <div class="error-message">{{ errorMessage }}</div>
+          }
+        </form>
+      </div>
+      }
+
+      <!-- SIGNUP -->
+
+      @if(isSignup){
+      <div class="user_forms-signup">
+        <h2 class="forms_title">Sign Up</h2>
+        <form [formGroup]="signupForm" (ngSubmit)="signup()">
+          <div class="forms_field">
+            <input
+              class="forms_field-input"
+              type="text"
+              placeholder="Full Name"
+              formControlName="name"
+            />
+          </div>
+          <div class="forms_field">
+            <input
+              class="forms_field-input"
+              type="email"
+              placeholder="Email"
+              formControlName="email"
+            />
+          </div>
+          <div class="forms_field">
+            <input
+              class="forms_field-input"
+              type="password"
+              placeholder="Password"
+              formControlName="password"
+            />
+          </div>
+
+          <!-- IMAGE SELECTOR  -->
+          @if(showImageUpload && !showCropper){
+          <div class="forms_field forms_field-file">
+            <input
+              type="file"
+              id="signup-image"
+              (change)="onImageSelected($event)"
+              accept="image/*"
+            />
+            <label for="signup-image">Choose Profile Image</label>
+            @if(signupForm.get('image')?.invalid && signupForm.get('image')?.touched){
+            <div class="error-message">Profile image is required</div>
+            }
+          </div>
+          }
+
+          <!-- CROPPED IMAGE PREVIEW -->
+          @if(croppedImage && !showImageUpload && !showCropper){
+          <div class="forms_field">
+            <div class="image-preview-container">
+              <img [src]="croppedImage" alt="croped" class="profile-preview" />
+              <button type="button" class="btn" (click)="removeImage()">
+                <i class="bi bi-x"></i> Remove Image
+              </button>
+            </div>
+          </div>
+          }
+          <button class="forms_buttons-action" type="submit" [disabled]="isLoading">
+            {{ isLoading ? 'Signing up...' : 'Sign Up' }}
+          </button>
+          @if(errorMessage){
+          <div class="error-message">{{ errorMessage }}</div>
+          }
+        </form>
+      </div>
+      }
+    </div>
+  </div>
+
+  <!-- IMAGE CROPPER MODAL ) -->
+  @if(showCropper){
+  <div class="image-cropper-popup">
+    <div
+      class="image-cropper-overlay"
+    ></div>
+    <div class="image-cropper-content">
+      <h3 class="cropper-title">Crop Your Profile Image</h3>
+      <div class="cropper-container">
+        <image-cropper
+          [imageChangedEvent]="imageChangedEvent"
+          [maintainAspectRatio]="true"
+          [aspectRatio]="1"
+          [resizeToWidth]="200"
+          format="png"
+          (imageCropped)="imageCropped($event)"
+        ></image-cropper>
+      </div>
+      <div class="cropper-buttons">
+        <button type="button" class="btn btn-secondary" (click)="cancelCrop()">Cancel</button>
+        <button type="button" class="btn btn-primary" (click)="doneCrop()">Done</button>
+      </div>
+    </div>
+  </div>
+  }
+</section>
